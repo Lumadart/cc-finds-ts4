@@ -110,3 +110,4 @@ svg.i{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke
 
 .mct{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.mct a{background:var(--tile);border:1px solid transparent;border-radius:14px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;transition:transform .25s cubic-bezier(.22,1,.36,1),background .2s,border-color .2s}
 .mct a:hover{transform:translateY(-2px);background:var(--card2)}.mct a.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}.mct svg{width:26px;height:26px;color:var(--acct);stroke-width:1.8;margin-bottom:2px}.mct b{font-size:13px}.mct small{font-size:11px;color:var(--mut)}
+.dsc{margin:0 0 14px;color:var(--mut);white-space:pre-wrap}.dsc ul,.dsc ol{margin:6px 0;padding-left:22px;white-space:normal}.dsc li{margin:3px 0}.dsc b{color:var(--tx)}.dsc u{text-underline-offset:3px}
