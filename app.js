@@ -37,7 +37,7 @@ S={c,tema,cats:cats.filter(k=>!isAdC(k.nome)),adc:cats.find(k=>isAdC(k.nome))||n
 const acc=p=>p.early?'Acesso antecipado':p.members?'Apenas membros':'Gratuito',cnt=n=>S.posts.filter(p=>p.autor===n).length;
 const catOf=n=>S.cats.find(c=>c.nome===n),subOf=(n,pai)=>{const c=catOf(pai);return c&&c.subs.find(s=>s.nome===n)};
 const lu=k=>S.c['luma_'+k]||'',pageImg=k=>S.c['img_banner_'+k]||'',isAdC=n=>{const x=String(n||'').replace(/\s+/g,'').toLowerCase();return x==='18+'||x==='+18'||x==='18mais'};
-const BUILD='20261209a';console.info('CC Finds · versão',BUILD);
+const BUILD='20261209b';console.info('CC Finds · versão',BUILD);
 const lumaImg=(u,cls)=>{if(!u)return '';const i=gid(u);return `<img class="${cls}" src="${esc(i?'https://lh3.googleusercontent.com/d/'+i:img(u))}"${i?` onerror="this.onerror=null;this.src='${esc(img(u))}'"`:''} alt="">`};
 function banner(o){const aj=S.c.banner_ajuste==='inteira',pos={centro:'center',topo:'center top',base:'center bottom',esquerda:'left center',direita:'right center'}[S.c.banner_foco]||'center';let ov=parseInt(S.c.banner_escurecer,10);if(isNaN(ov))ov=45;ov=Math.max(0,Math.min(90,ov));
 let bg=o.img?(aj?`<div class="bfit" style="--img:url(&quot;${esc(img(o.img))}&quot;)"></div>`:`<div class="bgi" style="${bgs(o.img)};background-position:${pos}"></div>`)+(ov>0?'<div class="ov"></div>':''):'<div class="pat"></div>';
@@ -122,14 +122,13 @@ const ICN={instagram:'instagram',youtube:'youtube',twitter:'twitter','x.com':'tw
 const redeIc=u=>{const h=host(u),k=Object.keys(ICN).find(x=>h.indexOf(x)>=0);return k?ICN[k]:'link'};
 function rodape(){const c=S.c,ano=new Date().getFullYear(),redes=split(String(c.rodape_redes||'').replace(/\n/g,'|'),'|');
 const nav=[['Início','#/','home'],['Explorar','#/explorar','compass'],['Favoritos','#/favoritos','heart'],['Autores','#/autores','users'],['Links úteis','#/links','link'],['Cheats','#/cheats','terminal'],['Tutoriais','#/tutoriais','book-open'],['Sobre','#/sobre','info']];
-if(S.adultos.length)nav.push(['Área 18+','#/18','shield-alert']);
 const tg=tagList(10);
 $('#ft').innerHTML=`<div class="fbg${c.img_rodape?'':' def'}" style="${c.img_rodape?bgs(c.img_rodape):''}"></div>
-<div class="fin"><div class="fbrand"><div class="flogo"><i class="dm"></i><b>${esc(c.nome_site)}</b></div><p class="fph">${esc(c.rodape_frase)}</p>${redes.length?`<div class="soc">${redes.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener" title="${esc(label(u))}" aria-label="${esc(label(u))}">${ic(redeIc(u))}</a>`).join('')}</div>`:''}</div>
+<div class="fin"><div class="fbrand"><div class="flogo"><i class="dm"></i><b>${esc(c.nome_site)}</b></div><div class="ftxt">${[c.rodape_frase,c.texto_rodape].map(x=>String(x||'').replace(/\\n/g,'\n').trim()).filter(Boolean).map(x=>`<p class="fph">${esc(x).replace(/\n/g,'<br>')}</p>`).join('')}</div>${redes.length?`<div class="soc">${redes.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener" title="${esc(label(u))}" aria-label="${esc(label(u))}">${ic(redeIc(u))}</a>`).join('')}</div>`:''}</div>
 <div><div class="fh">${ic('compass')}Navegação</div><div class="fl2">${nav.map(n=>`<a href="${n[1]}">${ic(n[2])}${n[0]}</a>`).join('')}</div></div>
-<div><div class="fh">${ic('layout-grid')}Categorias</div><div class="fl2">${S.cats.map(k=>`<a href="#/explorar?cat=${encodeURIComponent(k.nome)}">${ic(k.icone||'folder')}${esc(k.nome)}</a>`).join('')||'<span class="fph">Sem categorias.</span>'}</div></div>
+<div><div class="fh">${ic('layout-grid')}Categorias</div><div class="fl2">${S.cats.map(k=>`<a href="#/explorar?cat=${encodeURIComponent(k.nome)}">${ic(k.icone||'folder')}${esc(k.nome)}</a>`).join('')}${S.adultos.length?`<a href="#/18">${ic('shield-alert')}Área 18+</a>`:''}${!S.cats.length&&!S.adultos.length?'<span class="fph">Sem categorias.</span>':''}</div></div>
 <div class="fx4"><div class="fh">${ic('tags')}Tags populares</div>${tg.length?chipsT(tg.map(x=>[x,'#/explorar?tag='+encodeURIComponent(x)])):'<p class="fph">Ainda sem tags.</p>'}</div></div>
-<div class="fb2"><div class="fin2"><span>© ${ano} ${esc(c.nome_site)}. ${esc(c.texto_rodape)}</span><a href="#/sobre">Sobre</a><span class="fver" title="Versão do site">v20261209a</span><span class="fsig">${ic('heart')}${esc(c.rodape_assinatura)}</span></div></div>`}
+<div class="fb2"><div class="fin2"><span>© ${ano} ${esc(c.nome_site)}${c.subtitulo_site?' '+esc(c.subtitulo_site):''}.</span><span class="fver" title="Versão do site">v${BUILD}</span><span class="fsig">${ic('heart')}${esc(c.rodape_assinatura)}</span></div></div>`}
 function chrome(){const c=S.c;$('#bn').textContent=c.nome_site;$('#bs').textContent=c.subtitulo_site;rodape();document.title=c.nome_site}
 function theme(){const c=S.c,f=n=>encodeURIComponent(n).replace(/%20/g,'+');
 let s=`:root{--acc:${c.cor_destaque};--acc2:${c.cor_destaque2};--hot:${c.cor_acao};--tl:${c.cor_texto_claro};--td:${c.cor_texto_escuro};--fh:'${c.fonte_titulo}',sans-serif;--fb:'${c.fonte_texto}',sans-serif;--r:${+c.raio_cards||22}px}:root[data-theme="light"]{--bg:${c.claro_fundo};--card:${c.claro_card};--line:${c.claro_borda};--on:${c.claro_sobre_destaque};--tx:var(--td)}:root[data-theme="dark"]{--bg:${c.escuro_fundo};--card:${c.escuro_card};--line:${c.escuro_borda};--on:${c.escuro_sobre_destaque};--tx:var(--tl)}`;
@@ -154,9 +153,7 @@ function fxLoop(ts){if(!FX.on)return;FX.raf=requestAnimationFrame(fxLoop);if(ts-
 function fxStart(){if(FX.on)return;FX.on=true;fxSize();const n=Math.round(Math.min(70,Math.max(24,FX.cv.width/28)));FX.parts=Array.from({length:n},()=>fxMk(FX.cv.width,FX.cv.height,true));FX.cv.style.display='block';FX.raf=requestAnimationFrame(fxLoop)}
 function fxStop(){FX.on=false;cancelAnimationFrame(FX.raf);if(FX.ctx)FX.ctx.clearRect(0,0,FX.cv.width,FX.cv.height);FX.cv.style.display='none'}
 function temaUI(){const t=S.tema;if(!t)return;
- if(t.faixa||t.prev){let skip=false;try{skip=!t.prev&&sessionStorage.getItem('ccf_faixa_'+t.id)==='1'}catch(e){}
-  if(!skip){const f=document.createElement('div');f.className='faixa';f.innerHTML='<span>'+esc((t.prev?'Pré-visualização do tema "'+t.nome+'". ':'')+t.faixa)+'</span>'+(t.prev?'':'<button type="button" aria-label="Fechar aviso">×</button>');document.querySelector('.page').prepend(f);
-   const b=f.querySelector('button');if(b)b.onclick=()=>{f.remove();try{sessionStorage.setItem('ccf_faixa_'+t.id,'1')}catch(e){}}}}
+ if(t.prev){const f=document.createElement('div');f.className='faixa';f.innerHTML='<span>'+esc('Pré-visualização do tema "'+t.nome+'".')+'</span>';document.querySelector('.page').prepend(f)}
  const reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!FXC[t.efeito]||reduz)return;
  FX.t=t.efeito;FX.cores=t.cores.length?t.cores:FXC[t.efeito];FX.cv=$('#fx');FX.ctx=FX.cv.getContext('2d');addEventListener('resize',()=>{if(FX.on)fxSize()});
  document.addEventListener('visibilitychange',()=>{if(!FX.on)return;if(document.hidden)cancelAnimationFrame(FX.raf);else FX.raf=requestAnimationFrame(fxLoop)});
