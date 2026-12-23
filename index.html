@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261209b">
+<link rel="stylesheet" href="style.css?v=20261209d">
 </head>
 <body>
 <div class="page">
@@ -28,14 +28,14 @@
     <button class="ic" id="fxb" hidden title="Efeitos da estação (ligar/desligar)" aria-label="Efeitos da estação" aria-pressed="true"><i data-lucide="sparkles" class="i"></i></button>
     <button class="ic" id="th" aria-label="Alternar tema"><i data-lucide="sun-moon" class="i"></i></button>
   </div></header>
-  <div id="app"></div>
+  <div id="app"><div class="ldr" role="status" aria-live="polite"><i class="ldrs"></i><b>Carregando…</b><small>Está demorando mais que o normal. A planilha do Google às vezes é lenta; aguarde mais um pouco.</small></div></div>
   <footer class="foot" id="ft"></footer>
 </div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="toast"></div>
-
-<script>window.CCF_SHEET='1tgI6xyL1Zq_DGLYWZI4vUL4ORjbHjlAivZuYevtVxX8';</script>
+<!-- COLE AQUI O ID DA PLANILHA (o trecho da URL entre /d/ e /edit) -->
+<script>window.CCF_SHEET='';</script>
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.453.0/dist/umd/lucide.min.js"></script>
-<script src="app.js?v=20261209b"></script>
+<script src="app.js?v=20261209d"></script>
 </body>
 </html>
